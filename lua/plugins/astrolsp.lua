@@ -28,15 +28,37 @@ return {
     },
         -- customize how language servers are attached
     handlers = {
-      pyright= false,
+      pylsp = true,
           -- mount your basedpyright exactly as given
-    basedpyright = function(_, opts)
+      basedpyright = false,--[[basedpyright = function(_, opts)
       require("lspconfig").basedpyright.setup(opts)
-    end,
-    },
+    end,--]]
+
+    pylsp = function(_, opts)
+        require("lspconfig").pylsp.setup(vim.tbl_deep_extend("force", {
+          -- You can override pylsp settings here, e.g.:
+          settings = {
+            pylsp = {
+              plugins = {
+                pycodestyle = { enabled = false },  -- disable flake8 if you prefer
+                mccabe      = { enabled = false },
+                rope_completion = { enabled = true },
+                pylsp_mypy     = {
+                  enabled = true,
+                  live_mode = false,
+                  args = { "--ignore-missing-imports", "--follow-imports=silent" },
+                }, 
+                pylsp_black    = { enabled = true },
+                pylsp_isort    = { enabled = true },
+              },
+            },
+          },
+        }, opts))
+      end,
+        },
     -- enable servers that you already have installed without mason
     servers = {
-        -- "basedpyright" 
+         "pylsp" -- "basedpyright"
     },
     -- customize language server configuration options passed to `lspconfig`
     ---@diagnostic disable: missing-fields
@@ -60,13 +82,13 @@ return {
             pythonPath = vim.fn.exepath("python"),
             analysis = {
               useLibraryCodeForTypes    = true,
-              --- reportMissingTypeStubs    = false,
+              reportMissingTypeStubs    = false,
               diagnosticMode            = "workspace",
               typeCheckingMode          = "basic",
               autoImportCompletions     = true,
               stubPath                  = vim.fn.expand("~") .. "/typings",
               diagnosticSeverityOverrides = {
-                reportMissingTypeStubs = "none",
+              ---  reportMissingTypeStubs = "none",
                 reportUnusedImport        = "none",
                 reportUnusedFunction      = "information",
                 reportUnusedVariable      = "information",
