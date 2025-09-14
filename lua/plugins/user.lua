@@ -24,6 +24,51 @@ return {
     end,
   },
 
+  -- A plugin for command-line tab completions
+  {
+    "gelguy/wilder.nvim",
+    config = function()
+      -- config goes here
+    end,
+  },
+
+  -- Telescope and fzf configuration (for ultimate speed)
+  {
+    "nvim-telescope/telescope.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      -- This is the key for fzf speed
+      {
+        "nvim-telescope/telescope-fzf-native.nvim",
+        build = "make",
+      },
+    },
+    config = function()
+      local telescope = require("telescope")
+      telescope.setup {
+        extensions = {
+          fzf = {
+            fuzzy = true, -- false will only do exact matching
+            override_generic_sorter = true, -- override the generic sorter
+            override_file_sorter = true, -- override the file sorter
+            case_mode = "smart_case", -- or "ignore_case" or "respect_case"
+          },
+        },
+      }
+      -- Load the fzf extension
+      telescope.load_extension("fzf")
+    end,
+  },
+
+  --[[ Inline Image Previews (hologram.nvim) - Minimal setup for you to configure[
+  -- {
+    "edluffy/hologram.nvim",
+    config = function()
+      require("hologram").setup({})
+    end,
+  },
+  --]]
+
   -- == Examples of Overriding Plugins ==
   { "AstroNvim/astrotheme", commit = "7a52efdd9a5bd302445d284a424467f92e4b1d44" },
   {
@@ -38,7 +83,33 @@ return {
 
   -- You can disable default plugins as follows:
   { "max397574/better-escape.nvim", enabled = false },
-  { "goolord/alpha-nvim", enabled = false },
+  -- { "goolord/alpha-nvim", enabled = false }, -- Re-enabling alpha-nvim
+
+  -- Dashboard
+  {
+    "goolord/alpha-nvim",
+    enabled = true,
+    opts = function(_, opts)
+      local dashboard = require("alpha.themes.dashboard")
+      dashboard.section.header.val = [[
+              _             _   ___      ___
+    /\       | |           | \ | \ \    / (_)          
+   /  \   ___| |_ _ __ ___ |  \| |\ \  / / _ _ __ ___  
+  / /\ \ / __| __| '__/ _ \| . ` | \ \/ / | | '_ ` _ \ 
+ / ____ \\__ \ |_| | | (_) | |\  |  \  /  | | | | | | |
+/_/    \_\___/\__|_|  \___/|_| \_|   \/   |_|_|_| |_| |_|
+      ]]
+      dashboard.section.buttons.val = {
+        dashboard.button("f", "  Find File", ":Telescope find_files <CR>"),
+        dashboard.button("n", "  New File", ":enew <CR>"),
+        dashboard.button("r", "  Recent Files", ":Telescope oldfiles <CR>"),
+        dashboard.button("g", "  Find Text", ":Telescope live_grep <CR>"),
+        dashboard.button("c", "  Config", ":e $MYVIMRC <CR>"),
+        dashboard.button("q", "  Quit", ":qa <CR>"),
+      }
+      return opts
+    end,
+  },
 
   -- You can also easily customize additional setup of plugins that is outside of the plugin's setup call
   {
@@ -81,3 +152,4 @@ return {
     end,
   },
 }
+
