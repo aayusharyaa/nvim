@@ -4,6 +4,8 @@
 ## Updates
 
 - Markdown rendering with [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)  ~[markview.nvim](https://github.com/OXY2DEV/markview.nvim)~
+  - Note: LaTeX rendering only works if you have latex parsing and `pylatexenc` installed. On MacOS I did `brew install --cask mactex` and `pip install pylatexenc` to make it work. 
+
 
 ## Terminal Config
 
@@ -16,9 +18,9 @@ ColorScheme: [OneHalfDark](https://github.com/mbadolato/iTerm2-Color-Schemes/blo
 Font: [Hack Nerd Font Mono](https://www.nerdfonts.com/font-downloads)
 
 ## Known Issues
-The LSP server saying "library stubs not installed for pandas", etc. even after overriding the settings.
+- The LSP server saying "library stubs not installed for pandas", etc. even after overriding the settings.
 I'm using `basedpyright`
-
+- It should render images with `image.nvim` plugin, but requires a terminal like `kitty` or `ghostty` because the rendering backend is `kitty`.
 
 ## Credits and Thanks
 
