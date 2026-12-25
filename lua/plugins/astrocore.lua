@@ -78,9 +78,6 @@ return {
         -- this is useful for naming menus
         ["<Leader>b"] = { desc = "Buffers" },
 
-        -- open file in browser
-        ["<Space>r"] = { ":exe ':silent !firefox %'<cr>", desc = "Run Browser" },
-
         -- view treesitter highlight groups
         ["<Space>k"] = { ":Inspect<cr>", desc = "View Highlight Group" },
 
