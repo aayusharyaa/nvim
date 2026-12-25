@@ -37,32 +37,29 @@ return {
     },
   },
 
-  -- Telescope and fzf configuration (for ultimate speed)
+  -- Keep AstroNvim's default Telescope + fzf setup, just ignore noisy cache/binary data files
   {
     "nvim-telescope/telescope.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      -- This is the key for fzf speed
-      {
-        "nvim-telescope/telescope-fzf-native.nvim",
-        build = "make",
+    opts = {
+      defaults = {
+        file_ignore_patterns = {
+          "%.git/",
+          "__pycache__/",
+          "%.mypy_cache/",
+          "%.DS_Store",
+          "%.fits$",
+          "%.h5$",
+          "%.hdf5$",
+          "%.npy$",
+          "%.npz$",
+          "%.pkl$",
+          "%.pdf$",
+          "%.png$",
+          "%.jpg$",
+          "%.jpeg$",
+        },
       },
     },
-    config = function()
-      local telescope = require("telescope")
-      telescope.setup {
-        extensions = {
-          fzf = {
-            fuzzy = true, -- false will only do exact matching
-            override_generic_sorter = true, -- override the generic sorter
-            override_file_sorter = true, -- override the file sorter
-            case_mode = "smart_case", -- or "ignore_case" or "respect_case"
-          },
-        },
-      }
-      -- Load the fzf extension
-      telescope.load_extension("fzf")
-    end,
   },
 
   --[[ Inline Image Previews (hologram.nvim) - Minimal setup for you to configure[
