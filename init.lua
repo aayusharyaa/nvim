@@ -1,3 +1,13 @@
+-- Fast, conflict-free path when Neovim is embedded inside VS Code (vscode-neovim)
+if vim.g.vscode then
+  vim.g.mapleader = " "
+  vim.g.maplocalleader = ","
+  vim.opt.clipboard = "unnamedplus"
+  vim.opt.ignorecase = true
+  vim.opt.smartcase = true
+  return
+end
+
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
