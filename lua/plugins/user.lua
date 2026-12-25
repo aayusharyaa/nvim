@@ -37,29 +37,42 @@ return {
     },
   },
 
-  -- Keep AstroNvim's default Telescope + fzf setup, just ignore noisy cache/binary data files
+  -- Keep AstroNvim's default Telescope UI, load native C fzf sorter, and filter in Rust (rg) instead of Lua
   {
     "nvim-telescope/telescope.nvim",
+    dependencies = {
+      {
+        "nvim-telescope/telescope-fzf-native.nvim",
+        build = "make",
+      },
+    },
     opts = {
       defaults = {
-        file_ignore_patterns = {
-          "%.git/",
-          "__pycache__/",
-          "%.mypy_cache/",
-          "%.DS_Store",
-          "%.fits$",
-          "%.h5$",
-          "%.hdf5$",
-          "%.npy$",
-          "%.npz$",
-          "%.pkl$",
-          "%.pdf$",
-          "%.png$",
-          "%.jpg$",
-          "%.jpeg$",
+        preview = {
+          filesize_limit = 1, -- MB: don't freeze previewing huge data/table files
+        },
+      },
+      pickers = {
+        find_files = {
+          find_command = {
+            "rg",
+            "--files",
+            "--glob",
+            "!**/.git/*",
+            "--glob",
+            "!**/__pycache__/*",
+            "--glob",
+            "!**/.mypy_cache/*",
+            "--glob",
+            "!**/*.{fits,h5,hdf5,npy,npz,pkl,pdf,png,jpg,jpeg}",
+          },
         },
       },
     },
+    config = function(plugin, opts)
+      require("astronvim.plugins.configs.telescope")(plugin, opts)
+      require("telescope").load_extension "fzf"
+    end,
   },
 
   --[[ Inline Image Previews (hologram.nvim) - Minimal setup for you to configure[
