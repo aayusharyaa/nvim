@@ -24,12 +24,17 @@ return {
     end,
   },
 
-  -- A plugin for command-line tab completions
+  -- Interactive Vim motion trainers (terminal Neovim only)
   {
-    "gelguy/wilder.nvim",
-    config = function()
-      -- config goes here
-    end,
+    "ThePrimeagen/vim-be-good",
+    cmd = "VimBeGood",
+  },
+  {
+    "tris203/precognition.nvim",
+    event = "VeryLazy",
+    opts = {
+      startVisible = false, -- Toggle on/off anytime with :Precognition toggle
+    },
   },
 
   -- Telescope and fzf configuration (for ultimate speed)
@@ -122,34 +127,6 @@ return {
     end,
   },
 
-  {
-    "windwp/nvim-autopairs",
-    config = function(plugin, opts)
-      require "astronvim.plugins.configs.nvim-autopairs"(plugin, opts) -- include the default astronvim config that calls the setup call
-      -- add more custom autopairs configuration such as custom rules
-      local npairs = require "nvim-autopairs"
-      local Rule = require "nvim-autopairs.rule"
-      local cond = require "nvim-autopairs.conds"
-      npairs.add_rules(
-        {
-          Rule("$", "$", { "tex", "latex" })
-            -- don't add a pair if the next character is %
-            :with_pair(cond.not_after_regex "%%")
-            -- don't add a pair if  the previous character is xxx
-            :with_pair(
-              cond.not_before_regex("xxx", 3)
-            )
-            -- don't move right when repeat character
-            :with_move(cond.none())
-            -- don't delete if the next character is xx
-            :with_del(cond.not_after_regex "xx")
-            -- disable adding a newline when you press <cr>
-            :with_cr(cond.none()),
-        },
-        -- disable for .vim files, but it work for another filetypes
-        Rule("a", "a", "-vim")
-      )
-    end,
-  },
+  -- Note: AstroNvim already configures nvim-autopairs cleanly by default.
 }
 
