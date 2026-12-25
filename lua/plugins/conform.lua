@@ -62,12 +62,8 @@ return {
       },
     },
     opts = function(_, opts)
-      opts.format_on_save = function(bufnr)
-        if vim.g.autoformat == nil then vim.g.autoformat = true end
-        local autoformat = vim.b[bufnr].autoformat
-        if autoformat == nil then autoformat = vim.g.autoformat end
-        if autoformat then return { timeout_ms = 2000, lsp_fallback = true } end
-      end
+      -- Keep formatting manual; don't run formatters (including isort) on save.
+      opts.format_on_save = false
 
       opts.formatters_by_ft = {
         -- ["*"] = { "injected" }, -- enables injected-lang formatting for all filetypes
