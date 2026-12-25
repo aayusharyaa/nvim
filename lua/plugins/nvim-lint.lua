@@ -7,7 +7,7 @@ return {
     linters_by_ft = {
       lua = { "selene" },
       sh = { "shellcheck" },
-      python = { "bandit", "mypy" },
+      python = { "bandit" },
       cfn = { "cfn_lint" },
     },
     linters = {
