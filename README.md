@@ -3,6 +3,10 @@
 
 > As of late 2026, I use Neovim inside VS Code via [`vscode-neovim`](https://marketplace.visualstudio.com/items?itemName=asvetliakov.vscode-neovim) (fast-path guarded by `vim.g.vscode` in `init.lua`).
 
+| Editor | Dashboard |
+| :---: | :---: |
+| ![Neovim Python Editor](docs/editor.png) | ![AstroNvim Figlet Dashboard](docs/dashboard.png) |
+
 ## Terminal Config
 
 | Component | Choice |
@@ -25,4 +29,4 @@
 ## Credits and Thanks
 
 - [AstroNVim](https://astronvim.com/): The distribution that this config builds on.
-- [kabinspace](https://github.com/kabinspace/AstroNvim_user/) for making his `.config` files public: I derived some things from him :).
+- [kabinspace](https://github.com/kabinspace/AstroNvim_user/): Used his public AstroNvim repository as the starting point for this config before adding my modifications.
