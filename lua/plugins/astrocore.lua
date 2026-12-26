@@ -17,6 +17,18 @@ return {
       highlighturl = true, -- highlight URLs at start
       notifications = true, -- enable notifications at start
     },
+    -- Automatically set Neovim's working directory to the current file's git/project root
+    -- (prevents Telescope from scanning ~ when opening files from outside a project, e.g. via fze)
+    rooter = {
+      enabled = true,
+      autochdir = false,
+      scope = "global",
+      detector = {
+        "lsp",
+        { ".git", "_darcs", ".hg", ".bzr", ".svn" },
+        { "pyproject.toml", "setup.py", "Makefile", "package.json", "init.lua" },
+      },
+    },
     -- Diagnostics configuration (for vim.diagnostics.config({...})) when diagnostics are on
     diagnostics = {
       virtual_text = {
