@@ -41,6 +41,10 @@ return {
       opt = { -- vim.opt.<key>
         relativenumber = true, -- sets vim.opt.relativenumber
         number = true, -- sets vim.opt.number
+        tabstop = 4, -- default 4-space indentation
+        shiftwidth = 4,
+        softtabstop = 4,
+        expandtab = true,
         spell = false, -- sets vim.opt.spell
         signcolumn = "auto", -- sets vim.opt.signcolumn to auto
         wrap = true, -- sets wrap lines
